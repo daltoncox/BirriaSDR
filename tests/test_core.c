@@ -268,6 +268,9 @@ static void test_api(void)
     CHECK(birriasdr_get_center_freq(&dev) == maximum);
     CHECK(birriasdr_set_center_freq(&dev, UINT64_C(2437123456)) == 0);
     CHECK(birriasdr_get_center_freq(&dev) == UINT64_C(2437123456));
+    id = bs_lookup_id(0x0846, 0x9060);
+    CHECK(id && id->backend == &bs_mt7921_backend && id->qualified &&
+          !id->min_frequency && !id->max_frequency);
     id = bs_lookup_id(0x0e8d, 0x7961);
     CHECK(id && id->qualified && id->min_frequency == UINT64_C(2190000000) && !id->max_frequency);
     dev.min_frequency = id->min_frequency;
